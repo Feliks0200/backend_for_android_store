@@ -8,15 +8,16 @@ from sqlalchemy.orm import declarative_base
 from dotenv import load_dotenv
 
 
-load_dotenv()
+from pathlib import Path
 
+ENV_PATH = Path(__file__).resolve().parents[1] / ".env"  # app/.env
+load_dotenv(ENV_PATH)
 
 DB_USER = os.getenv("DB_USER", "postgres")
 DB_PASS = os.getenv("DB_PASS", "12345678")
 DB_NAME = os.getenv("DB_NAME", "fastapi_db")
 DB_PORT = os.getenv("DB_PORT", "5432")
-DB_HOST = os.getenv("DB_HOST", "localhost")
-
+DB_HOST = os.getenv("DB_HOST", "127.0.0.1")
 
 DB_PASS_ENCODED = quote_plus(DB_PASS)
 
